@@ -224,3 +224,31 @@ $('reset-editor').addEventListener('click',() => { if (selected) loadEditor(sele
 $('export-receipt').addEventListener('click',saveReceipt);
 for (const key of ['expression','environment','site','protocol']) $(key).addEventListener('input',editNotice);
 renderList();
+
+// A focused research workspace keeps only the selected surface visible. The
+// native fragment remains the public deep-link and history contract.
+const workspaceSections=['atlas','experiment','runtime','guards','method'];
+function workspaceRoute(){
+  const requested=location.hash.slice(1);
+  const target=requested?document.getElementById(requested):null;
+  const containingPage=target?.closest('.focus-workspace > .section')?.id;
+  const page=workspaceSections.includes(requested)?requested:workspaceSections.includes(containingPage)?containingPage:'atlas';
+  const atTop=!requested||requested==='top'||!!target?.closest('.hero,.landing-counts');
+  document.documentElement.classList.add('workspace-ready');
+  document.body.dataset.workspace=page;
+  document.body.dataset.workspaceTop=String(atTop);
+  for(const id of workspaceSections)$(id).hidden=id!==page;
+  for(const a of document.querySelectorAll('nav[aria-label="Sections"] a')){
+    if(a.getAttribute('href')==='#'+page)a.setAttribute('aria-current','page');
+    else a.removeAttribute('aria-current');
+  }
+  if(target&&requested!=='top'){
+    // A nested public fragment also opens its parent workspace and disclosures.
+    for(let ancestor=target.parentElement;ancestor;ancestor=ancestor.parentElement){
+      if(ancestor.tagName==='DETAILS')ancestor.open=true;
+    }
+    requestAnimationFrame(()=>target.scrollIntoView({block:'start',behavior:'instant'}));
+  }
+}
+workspaceRoute();
+window.addEventListener('hashchange',workspaceRoute);

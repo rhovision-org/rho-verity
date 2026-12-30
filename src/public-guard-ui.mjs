@@ -13,10 +13,10 @@ const pins=Object.freeze({
   'rholo-translated':{name:'Rholo via J2rho',repository:'rhovision-org/rholo',revision:'54bcb4c041f63dd7fbd5042de56acbf610bf3f8d'}
 });
 const stages=Object.freeze({
-  guardStudy:{title:'The primary marker record',subtitle:'11 FIXTURES / 3 LANES',description:'Original guard source is shared across the native lanes. Rholo receives the pinned translator output only. A translation refusal is not an execution pass; absence of the expected marker is inconclusive.',table:'primary'},
-  originalResidualStudy:{title:'The original storage observation',subtitle:'2 CONTROLS + 1 TARGET / 2 NATIVE LANES',description:'The original storage classifier did not establish the matched-control gate. Its inconclusive target remains inconclusive, even when later experiments report a positive result.',table:'original'},
-  strictConfirmation:{title:'Strict v1 repetition',subtitle:'HISTORICAL REPORTED CONFIRMATION / 2 NATIVE LANES',description:'A separately reported execution applied the strict storage classifier. Original classifier dispositions remain visible alongside strict dispositions. The claimed distinction is limited to this captured-equality target.',table:'strict'},
-  strictV2:{title:'Strict v2 repetition',subtitle:'SEPARATE PROSPECTIVE PROTOCOL / 2 NATIVE LANES',description:'The reported v2 repetition records both native controls and the captured-equality target, including archival custody commitments. Archive bytes are withheld; the browser cannot authenticate or replay the execution.',table:'strict'}
+  guardStudy:{title:'What matched, and what did not',subtitle:'11 TESTS / 3 EXECUTION PATHS',description:'Eight tests matched across all three paths. Two native tests reported negative results while the translator refused their constructs. One test remains inconclusive on both native paths. The translated path executes the translator output, not native guard syntax.',table:'primary'},
+  originalResidualStudy:{title:'The first storage check was inconclusive',subtitle:'2 CONTROL TESTS + 1 TARGET / 2 PATHS',description:'The original study did not establish whether the captured-equality target consumed the messages. Later reports do not change this original result.',table:'original'},
+  strictConfirmation:{title:'Both native paths reportedly retained the messages',subtitle:'HISTORICAL STRICT V1 / 2 PATHS',description:'The strict storage classifier reports both matched controls passed and the target retained both messages. The earlier classifier remains inconclusive; only one local target is implicated.',table:'strict'},
+  strictV2:{title:'A separate repetition reported the same distinction',subtitle:'PROSPECTIVE STRICT V2 / 2 PATHS',description:'Both native controls reportedly passed and the target retained the two messages. The same source had earlier reported its completion marker via Rholo and J2rho. This is not a broad comparison, and the withheld outputs cannot be replayed here.',table:'strict'}
 });
 const outcomes=Object.freeze({
   'observed-pass':'Reported expected marker',
@@ -32,11 +32,11 @@ const outcomes=Object.freeze({
   'confirmed-local-complete-consumption':'Reported local complete-consumption gate'
 });
 const dispositions=Object.freeze({
-  'candidate-diagnostic-advantage-only':'Candidate diagnostic advantage only',
+  'candidate-diagnostic-advantage-only':'Candidate diagnostic difference only',
   'candidate-translated-advantage':'Candidate translated-execution advantage',
   'no-current-branch-advantage-demonstrated':'No current-branch advantage demonstrated',
   'no-residual-advantage-established':'No residual advantage established',
-  'candidate-bounded-translated-execution-advantage':'Candidate bounded translated-execution advantage'
+  'candidate-bounded-translated-execution-advantage':'Candidate local translated-path difference'
 });
 const residualNames={'no-consumer':'No-consumer control','literal-equal':'Literal-equality control','capture-target':'Captured-equality target'};
 const nativeKinds=['observed-pass','observed-negative','inconclusive'];
@@ -120,6 +120,14 @@ function el(tag,cls='',text){const n=document.createElement(tag);if(cls)n.classN
 function link(text,href){const n=el('a','source-link',text);n.href=href;n.target='_blank';n.rel='noopener noreferrer';return n;}
 function hashPair(parent,label,value){parent.append(el('p','guard-hash-label',label),el('code','',value));}
 function statusLabel(v){return outcomes[v]??v;}
+const summaryLabels={
+  'observed-pass':'Expected result', 'observed-negative':'Negative result',
+  'inconclusive':'Unresolved', 'translation-refused':'Translation refused',
+  'translation-inconclusive':'Translation unresolved',
+  'observed-residual-control':'Messages retained', 'observed-consumption-control':'Messages consumed',
+  'observed-missed-consumption':'Messages remained', 'observed-complete-consumption':'Messages consumed'
+};
+function summaryLabel(v){return summaryLabels[v]??statusLabel(v);}
 function primaryClass(rows){
   const [a,b,c]=rows.map(x=>x.disposition);
   if(a==='observed-pass'&&b==='observed-pass'&&c==='observed-pass')return 'common';
@@ -132,8 +140,9 @@ function render(data,key){
   const stage=stages[key],s=data.record[key],primary=stage.table==='primary';
   const heading=$('guard-stage-heading');
   heading.replaceChildren(el('p','micro',stage.subtitle),el('h3','',stage.title),el('p','',stage.description),el('span','guard-disposition',dispositions[s.disposition]));
-  hashPair(heading,'Comparison SHA-256 commitment',s.comparisonSha256);
-  if(s.privateCustodyManifestSha256)hashPair(heading,'Withheld custody manifest SHA-256 commitment',s.privateCustodyManifestSha256);
+  const stageHashes=$('guard-stage-hashes');stageHashes.replaceChildren(el('p','guard-hash-label','REPORTED STUDY DISPOSITION'),el('code','',s.disposition));
+  hashPair(stageHashes,'Comparison SHA-256 commitment',s.comparisonSha256);
+  if(s.privateCustodyManifestSha256)hashPair(stageHashes,'Withheld custody manifest SHA-256 commitment',s.privateCustodyManifestSha256);
   for(const button of document.querySelectorAll('.guard-stage'))button.setAttribute('aria-pressed',String(button.dataset.stage===key));
   const laneBox=$('guard-stage-provenance');laneBox.replaceChildren();
   for(const lane of s.lanes){
@@ -176,8 +185,8 @@ function render(data,key){
       const summary=el('summary'),title=el('strong','guard-case-name',roleTitle(data,id,primary));title.append(el('small','',id));summary.append(title);
       for(let i=0;i<rows.length;i++){
         const row=rows[i],kind=primary?row.disposition:row.strictDisposition??row.originalDisposition;
-        const n=el('span','guard-outcome');n.dataset.kind=kind;n.append(el('b','',pins[s.lanes[i].engine].name),el('span','',statusLabel(kind)));
-        if(row.strictDisposition)n.append(el('i','',' · Original: '+statusLabel(row.originalDisposition)));
+        const n=el('span','guard-outcome');n.dataset.kind=kind;n.append(el('b','',pins[s.lanes[i].engine].name),el('span','','Reported: '+summaryLabel(kind)));
+        if(row.strictDisposition)n.append(el('i','',' · Original: '+summaryLabel(row.originalDisposition)));
         summary.append(n);
       }
       const body=el('div','guard-row-detail'),source=el('div','guard-original'),path=fixturePath(id,primary);
@@ -206,6 +215,7 @@ function render(data,key){
     $('guard-public-count').textContent=visible+' / '+ids.length+' disclosed fixtures'+(visible?'':' · No matching fixtures.');
   }
   select.onchange=renderRows;renderRows();
+  $('guard-stage-evidence').open=false;
 }
 async function mount(){
   try{

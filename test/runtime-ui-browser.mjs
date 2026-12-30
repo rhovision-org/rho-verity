@@ -100,7 +100,7 @@ try {
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
     mode='pending';
-    await cdp('Page.navigate',{url:base});
+    await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#runtime'});
     await waitFor(()=>run('document.querySelectorAll(".case-item").length>0 && document.querySelector("#runtime-status")?.textContent==="PENDING VERIFIED RUNS"'),'pending rendered '+width);
     assert.ok(await run('document.querySelector("#runtime-results").hidden && !document.querySelector("#runtime-pending").hidden'));
     assert.equal(await run('document.querySelector("#runtime-count").textContent'),'—');
@@ -108,10 +108,13 @@ try {
     await run("document.querySelector('#runtime').scrollIntoView();true");
     await noOverflow('pending '+width);await shot('verity-runtime-pending-'+width);
     mode='recorded';
-    await cdp('Page.navigate',{url:base});
+    await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#runtime'});
     await waitFor(()=>run('document.querySelector("#runtime-status")?.textContent==="PINNED RUN RECORD"'),'synthetic record rendered '+width);
     assert.ok(await run('!document.querySelector("#runtime-results").hidden && document.querySelector("#runtime-pending").hidden'));
     assert.equal(await run('document.querySelector("#runtime-count").textContent'),'12');
+    assert.ok(await run('!document.querySelector("#runtime").hidden && document.querySelector("#atlas").hidden && !document.querySelector("#runtime-evidence-detail").open'));
+    await run("document.querySelector('#runtime-evidence-detail summary').click();true");
+    assert.ok(await run('document.querySelector("#runtime-evidence-detail").open'));
     assert.equal(await run('document.querySelectorAll(".runtime-row").length'),12);
     assert.equal(await run('document.querySelector("#runtime-head").textContent'),'1'.repeat(40));
     assert.match(await run('document.querySelector("#runtime-corpus").textContent'),new RegExp('2'.repeat(64)));
@@ -125,11 +128,11 @@ try {
     assert.ok(await run('document.querySelector(".runtime-row").open && document.querySelector(".runtime-row-body").textContent.includes("TEST ONLY")'));
     await noOverflow('recorded '+width);
     mode='invalid';
-    await cdp('Page.navigate',{url:base});
+    await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#runtime'});
     await waitFor(()=>run('document.querySelector("#runtime-status")?.textContent==="EVIDENCE INCOMPLETE"'),'invalid record withheld '+width);
     assert.ok(await run('document.querySelector("#runtime-results").hidden && !document.querySelector("#runtime-pending").hidden'));
     mode='actual';
-    await cdp('Page.navigate',{url:base});
+    await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#runtime'});
     await waitFor(()=>run('document.querySelector("#runtime-status")?.textContent==="PINNED RUN RECORD"'),'published record rendered '+width);
     assert.equal(await run('document.querySelector("#runtime-head").textContent'),RUNTIME_RUN.headSha);
     assert.equal(await run('document.querySelectorAll(".runtime-row").length'),RUNTIME_COMPARISON.rows.length);

@@ -76,6 +76,9 @@ try {
     assert.equal(await run('document.querySelector("#observation-count").textContent'),String(obsCount));
     assert.equal(await run('document.querySelector("#verified-count").textContent'),CASES.length+' / '+CASES.length);
     assert.equal(await run('document.querySelectorAll("#case-list button[aria-pressed=true]").length'),1);
+    assert.ok(await run('!document.querySelector("#atlas").hidden && document.querySelector("#guards").hidden && document.querySelector("nav a[aria-current=page]").getAttribute("href")==="#atlas"'));
+    assert.ok(await run('document.querySelector(".hero-desc").textContent.includes("not 73 successful tests")'));
+    await shot('verity-home-'+width);
     assert.match(await run('document.querySelector("#observations-list").textContent'),/No upstream observation/);
     await noOverflow('overview '+width);
     await shot('verity-overview-'+width);
@@ -99,6 +102,7 @@ try {
     // Test a valid prefilled experiment, edit invalidation, parse refusal and undecided.
     await run("document.querySelector('#experiment-link').click();document.querySelector('#experiment-form').requestSubmit();true");
     assert.equal(await run('document.querySelector("#experiment-kind").textContent'),'Holds');
+    await waitFor(()=>run('!document.querySelector("#experiment").hidden && document.querySelector("#atlas").hidden'),'experiment focus '+width);
     assert.ok(await run('!document.querySelector("#export-receipt").disabled'));
     await run("document.querySelector('#expression').value='{';document.querySelector('#expression').dispatchEvent(new Event('input',{bubbles:true}));true");
     assert.ok(await run('document.querySelector("#export-receipt").disabled'));

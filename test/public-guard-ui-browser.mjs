@@ -80,10 +80,17 @@ try {
     errors.length=0;
     await cdp('Emulation.setDeviceMetricsOverride',{width,height:900,deviceScaleFactor:1,mobile:false});
     await cdp('Emulation.setEmulatedMedia',{features:[{name:'prefers-reduced-motion',value:'reduce'}]});
-    mode='actual';await cdp('Page.navigate',{url:base});
+    mode='actual';await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#guards'});
     await waitFor(()=>run('document.querySelector("#guard-public-status")?.textContent==="18 DISCLOSED FILES MATCH"'),'public projection '+width);
     assert.ok(await run('!document.querySelector("#guard-public-results").hidden && document.querySelector("#guard-public-pending").hidden'));
     assert.equal(await run('document.querySelectorAll(".guard-public-row").length'),11);
+    assert.ok(await run('!document.querySelector("#guards").hidden && document.querySelector("#atlas").hidden && !document.querySelector("#guard-stage-evidence").open && !document.querySelector("#guard-boundary-detail").open'));
+    assert.ok(await run('document.querySelector("#guard-stage-census").getBoundingClientRect().top<900'));
+    await shot('verity-guard-primary-'+width);
+    await run("document.querySelector('#guard-stage-evidence summary').click();true");
+    assert.ok(await run('document.querySelector("#guard-stage-evidence").open && document.querySelector("#guard-stage-provenance").getBoundingClientRect().height>0'));
+    await shot('verity-guard-technical-'+width);
+    await run("document.querySelector('#guard-stage-evidence summary').click();true");
     assert.equal(await run('document.querySelectorAll(".guard-stage[aria-pressed=true]").length'),1);
     assert.deepEqual(await run('Array.from(document.querySelectorAll("#guard-stage-census strong"),e=>e.textContent)'),['8','2','1','0']);
     await run("document.querySelector('#guard-public-filter').value='refusal';document.querySelector('#guard-public-filter').dispatchEvent(new Event('change',{bubbles:true}));true");
@@ -102,7 +109,7 @@ try {
     assert.ok(await run('Array.from(document.querySelectorAll("#guards a")).every(a=>!a.pathname.includes("guard-review")&&!a.pathname.includes("residual-study")&&!a.pathname.includes(".stdout"))'));
     await run("document.querySelector('#guards').scrollIntoView();true");await shot('verity-public-guard-'+width);
     for(const mutation of ['mutated','source']){
-      mode=mutation;await cdp('Page.navigate',{url:base});
+      mode=mutation;await cdp('Page.navigate',{url:base+'?mode='+mode+'&width='+width+'#guards'});
       await waitFor(()=>run('document.querySelector("#guard-public-status")?.textContent==="DISCLOSED BYTES NOT VERIFIED"'),'invalid withheld '+mutation+' '+width);
       assert.ok(await run('document.querySelector("#guard-public-results").hidden && !document.querySelector("#guard-public-pending").hidden'));
     }

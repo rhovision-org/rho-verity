@@ -13,52 +13,37 @@
   <a class="skip" href="#atlas">Skip to evidence atlas</a>
   <header class="masthead">
     <a class="brand" href="#top" aria-label="Rho Verity home"><img src="./assets/verity-mark.svg" width="38" height="38" alt=""><span>rho<span class="brand-accent">verity</span><small>SEMANTIC LABORATORY</small></span></a>
-    <nav aria-label="Sections"><a href="#atlas">Atlas</a><a href="#experiment">Experiment</a><a href="#runtime" aria-label="Runtime comparison">Runtime</a><a href="#guards">Guards</a><a href="#method">Method</a></nav>
+    <nav aria-label="Sections" class="workspace-nav"><a href="#atlas" aria-label="Browse reference cases">Cases</a><a href="#experiment" aria-label="Try the reference model">Try</a><a href="#runtime" aria-label="Common-language runtime comparison">Runs</a><a href="#guards" aria-label="Compare guard results">Compare</a><a href="#method" aria-label="Read the method and limitations">Method</a></nav>
     <div class="edition"><i></i><span>V0.3.0 · RESEARCH PREVIEW</span></div>
   </header>
   <main id="top">
     <section class="hero" aria-labelledby="headline">
       <div class="hero-copy">
-        <p class="eyebrow"><span class="index-mark">01</span> / CONFORMANCE · REPRODUCIBILITY · PROVENANCE</p>
-        <h1 id="headline">A claim is not<br>its <em>proof.</em></h1>
-        <p class="hero-desc">A version-aware laboratory for the Rholang ecosystem. Inspect the difference between a reference decision, reported runtime behavior and evidence that has yet to be collected. Explore a scoped record of 73 historical local executions.</p>
-        <div class="hero-actions"><a class="btn primary" href="#atlas">Explore the evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#guards">Guard evidence <span aria-hidden="true">↘</span></a><a class="textlink" href="#method">Read the method <span aria-hidden="true">→</span></a></div>
-        <p class="credit">Created by <strong>Aria Fani</strong> <span>·</span> Independent research infrastructure</p>
+        <p class="eyebrow"><span class="index-mark">RHO VERITY</span> / RHOLANG RESEARCH LAB</p>
+        <h1 id="headline">A claim is not its <em>proof.</em></h1>
+        <p class="hero-desc">See how different Rholang systems respond to the same test. We recorded <strong>73 historical local executions</strong> across several studies, not 73 successful tests.</p>
+        <div class="hero-actions"><a class="btn primary" href="#guards">See what happened <span aria-hidden="true">→</span></a><a class="textlink" href="#experiment">Try the reference model ↗</a></div>
+        <p class="credit">Created by <strong>Aria Fani</strong></p>
       </div>
-      <figure class="hero-figure" aria-labelledby="diagram-caption">
-        <svg viewBox="0 0 488 340" role="img" aria-labelledby="diagram-title diagram-desc">
-          <title id="diagram-title">Three evidence layers converge on a scoped claim</title>
-          <desc id="diagram-desc">A local model, reported observations, and untested runtime cases are separated into three inputs. They converge only through a clearly defined evidence boundary.</desc>
-          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2926" stroke-width="1"/></pattern></defs>
-          <rect x="0" y="0" width="488" height="340" fill="url(#grid)"/>
-          <path d="M44 62H441M44 282H441M44 62V282M441 62V282" fill="none" stroke="#34453e" stroke-dasharray="3 7"/>
-          <g class="diagram-lines" fill="none" stroke-width="1.5">
-            <path d="M62 105H166L224 170" stroke="#d4f578"/>
-            <path d="M62 170H224" stroke="#89c8ff"/>
-            <path d="M62 235H166L224 170" stroke="#a9b5b0" stroke-dasharray="5 6"/>
-            <path d="M264 170H416" stroke="#d4f578" stroke-dasharray="4 7"/>
-            <circle cx="244" cy="170" r="52" stroke="#34453e"/>
-            <circle cx="244" cy="170" r="34" stroke="#53725c"/>
-            <path d="M244 118V222M192 170H296" stroke="#34453e"/>
-          </g>
-          <g fill="#d4f578"><circle cx="62" cy="105" r="4"/><circle cx="416" cy="170" r="4"/><path d="M244 152l18 18-18 18-18-18z"/></g>
-          <circle cx="62" cy="170" r="4" fill="#89c8ff"/><circle cx="62" cy="235" r="4" stroke="#a9b5b0" stroke-width="1.5" fill="#0c1412"/>
-          <g fill="#a9b5b0" font-family="monospace" font-size="10" letter-spacing="1"><text x="44" y="46">INPUT / 03 CHANNELS</text><text x="44" y="302">NO INFERENCE WITHOUT PROVENANCE</text><text x="292" y="158" fill="#d4f578">SCOPED CLAIM</text><text x="75" y="93" fill="#d4f578">REFERENCE</text><text x="75" y="158" fill="#89c8ff">REPORTED</text><text x="75" y="223">NOT TESTED</text></g>
-          <text x="244" y="257" text-anchor="middle" fill="#c0cec7" font-family="monospace" font-size="10" letter-spacing="1">EVIDENCE BOUNDARY</text>
-          <circle class="signal" cx="0" cy="0" r="3" fill="#d4f578"><animateMotion dur="5s" repeatCount="indefinite" path="M62 105H166L224 170"/></circle>
-        </svg>
-        <figcaption id="diagram-caption"><span>FIG. 01</span> The evidence boundary <span class="fig-end">ρ / V</span></figcaption>
-      </figure>
+      <aside class="hero-finding" aria-label="One source, two reported outcomes">
+        <p class="eyebrow">ONE SOURCE / TWO REPORTED OUTCOMES</p>
+        <h2>Same test. Different paths.</h2>
+        <div class="finding-flow"><div><span class="finding-dot native"></span><strong>Native execution</strong><p>Two private messages remained.</p></div><div><span class="finding-dot translated"></span><strong>Translated execution</strong><p>The expected completion marker appeared.</p></div></div>
+        <p class="finding-scope">One local captured-equality test, across separately reported runs. Original native marker-only result was inconclusive; later storage studies report the retained messages. Not a general ranking or public replay of withheld output.</p>
+      </aside>
     </section>
+    <details class="evidence-disclosure landing-counts"><summary>Reference corpus counts <span>Four current measures</span></summary>
     <section class="ribbon" aria-label="Current corpus summary">
       <div><span class="counter" id="case-count">—</span><span>CURATED CASES</span></div>
       <div><span class="counter" id="observation-count">—</span><span>REPORTED OBSERVATIONS</span></div>
       <div><span class="counter" id="verified-count">—</span><span>REFERENCE EXPECTATIONS MET</span></div>
       <div><span class="counter" id="runtime-count">—</span><span>RUNTIME COMPARISON CASES<br>WITH RECORDED EVIDENCE</span></div>
     </section>
+    </details>
 
+    <div class="focus-workspace" id="workspace" aria-label="Research workspace">
     <section class="atlas section" id="atlas" aria-labelledby="atlas-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">02</span> / EVIDENCE ATLAS</p><h2 id="atlas-title">Trace the difference.</h2></div><p>Choose a case. Compare its bounded reference result with separately attributed upstream reports. Absence of a report is never treated as success.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">02</span> / EVIDENCE ATLAS</p><h2 id="atlas-title">Explore the reference cases.</h2></div><p>Compare a reference result with attributed upstream reports. No report is not a success.</p></div>
       <div class="workspace">
         <aside class="atlas-list" aria-label="Case selection">
           <div class="list-controls">
@@ -90,7 +75,7 @@
     </section>
 
     <section class="section experiment" id="experiment" aria-labelledby="experiment-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">03</span> / REFERENCE EXPERIMENT</p><h2 id="experiment-title">Change the premise.</h2></div><p>Edit the bounded expression tree and environment, evaluate a local decision, and export a self-describing receipt. An edited experiment does not inherit the original case’s reports.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">03</span> / REFERENCE EXPERIMENT</p><h2 id="experiment-title">Try a test yourself.</h2></div><p>Edit, evaluate and export a local decision. Custom inputs never inherit original reports.</p></div>
       <div class="experiment-grid">
         <form id="experiment-form" class="editor" autocomplete="off">
           <div class="panel-top"><h3>Expression editor</h3><span class="micro" id="editor-origin">SOURCE / —</span></div>
@@ -116,7 +101,7 @@
     </section>
 
     <section class="section runtime" id="runtime" aria-labelledby="runtime-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">04</span> / RUNTIME COMPARISON</p><h2 id="runtime-title">Compare what runs.</h2></div><p>Two separately executed runtime lanes, one closed corpus and an observable boundary. The comparison records stdout control outcomes, not language superiority.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">04</span> / RUNTIME COMPARISON</p><h2 id="runtime-title">Compare ordinary tests.</h2></div><p>Compare two separately executed lanes on closed stdout controls, not language superiority.</p></div>
       <div class="runtime-frame">
         <div class="runtime-boundary"><div><p class="eyebrow">EXECUTION SCOPE / COMMON SUBSET</p><h3>Plain Rholang controls</h3><p>12 original, closed probes covering ordinary output, conditions, collections and captured values. Native <code>where</code> guards, replay, charging, state-root equivalence and network behavior are outside this scope.</p></div><span class="pill neutral" id="runtime-status">PENDING VERIFIED RUNS</span></div>
         <div class="runtime-pending" id="runtime-pending" role="status">
@@ -125,36 +110,38 @@
           <div class="runtime-lane pending"><span class="micro">LANE / F1</span><h4>F1R3FLY</h4><span class="runtime-track"></span><p>Awaiting execution evidence.</p></div>
         </div>
         <div id="runtime-results" hidden>
+          <div class="runtime-summary" id="runtime-summary" aria-label="Comparison census"></div>
+          <details class="evidence-disclosure" id="runtime-evidence-detail"><summary>Inspect evidence details <span>Revisions · binary hashes · workflow</span></summary>
           <div class="runtime-runbar"><div><p class="micro">WORKFLOW EXECUTION</p><a id="runtime-run-link" class="source-link" target="_blank" rel="noopener noreferrer">Open run record ↗</a> · <a class="source-link" href="https://github.com/aixaria0/rho-verity/tree/main/evidence/runtime-baseline" target="_blank" rel="noopener noreferrer">Durable evidence ↗</a></div><div><p class="micro">WORKFLOW HEAD</p><code id="runtime-head"></code></div></div>
           <div class="runtime-provenance" id="runtime-provenance"></div>
-          <div class="runtime-summary" id="runtime-summary" aria-label="Comparison census"></div>
-          <div class="runtime-controls"><div><p class="eyebrow">OUTCOME MATRIX</p><p class="boundary-note">Inspect each control and its observed markers; select a classification to narrow the matrix.</p></div><div><label for="runtime-filter">Filter by comparison</label><select id="runtime-filter"><option value="all">All classifications</option><option value="observed-agreement">Observed agreement</option><option value="observed-difference">Observed difference</option><option value="inconclusive">Inconclusive</option><option value="not-comparable">Not comparable</option></select></div></div>
           <p class="micro" id="runtime-corpus"></p>
+          </details>
+          <div class="runtime-controls"><div><p class="eyebrow">TEST RESULTS</p><p class="boundary-note">Select a row to inspect its evidence.</p></div><div><label for="runtime-filter">Show results</label><select id="runtime-filter"><option value="all">All classifications</option><option value="observed-agreement">Observed agreement</option><option value="observed-difference">Observed difference</option><option value="inconclusive">Inconclusive</option><option value="not-comparable">Not comparable</option></select></div></div>
           <div class="runtime-rows" id="runtime-rows"></div>
           <p class="boundary-note" id="runtime-rows-count" aria-live="polite"></p>
         </div>
-        <p class="runtime-caution"><strong>Historical build boundary.</strong> The December 27 F1R3FLY report revision <code>932fd0a</code> could not build from its locked public parser dependency. The separately pinned master lane is not an execution of that blocked revision. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172" target="_blank" rel="noopener noreferrer">Inspect build record ↗</a>. A first master trial also stopped at local database initialization; it was corrected by using a fresh nonexistent store path, without changing program expectations. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52651289577/job/162936927757" target="_blank" rel="noopener noreferrer">Inspect startup trial ↗</a></p>
+        <details class="evidence-disclosure historical"><summary>Historical build and startup boundary <span>Two retained records</span></summary>        <p class="runtime-caution"><strong>Historical build boundary.</strong> The December 27 F1R3FLY report revision <code>932fd0a</code> could not build from its locked public parser dependency. The separately pinned master lane is not an execution of that blocked revision. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52650864720/job/162935506172" target="_blank" rel="noopener noreferrer">Inspect build record ↗</a>. A first master trial also stopped at local database initialization; it was corrected by using a fresh nonexistent store path, without changing program expectations. <a class="source-link" href="https://github.com/aixaria0/rho-verity/actions/runs/52651289577/job/162936927757" target="_blank" rel="noopener noreferrer">Inspect startup trial ↗</a></p></details>
         <p class="runtime-caution">An observed agreement may include matching negative results; an inconclusive case is not a failure or a success. The displayed evidence is attributed to the pinned run and does not establish full semantic equivalence, guard conformance, cost parity or benchmark rank.</p>
       </div>
     </section>
 
     <section class="section guard-atlas" id="guards" aria-labelledby="guards-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">05</span> / REPORTED GUARD EVIDENCE</p><h2 id="guards-title">Follow the witness.</h2></div><p>One corpus, three execution paths and three local-storage studies. Trace disclosed source bytes and reported outcome commitments without conflating them with public runtime verification.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">05</span> / REPORTED GUARD EVIDENCE</p><h2 id="guards-title">See what happened.</h2></div><p>Compare the reported behavior of the same code, then open the evidence if you want to go deeper.</p></div>
       <div class="guard-atlas-frame">
-        <aside class="guard-boundary" aria-label="Public evidence boundary"><div><p class="eyebrow">PUBLIC DIGEST PROJECTION / V2</p><h3>Source open. Receipts committed.</h3><p>The original fixtures, method and record are public. Withheld runtime transcripts, generated programs, receipts and archive bytes are represented by SHA-256 commitments only. A matching digest does not establish that the represented result is correct.</p></div><div class="guard-boundary-side"><span class="pill neutral" id="guard-public-status" role="status">CHECKING DISCLOSED BYTES</span><a class="source-link" href="./evidence/guard-digests.json">Digest record ↗</a><a class="source-link" href="./docs/public-export-method.md">Verification method ↗</a></div></aside>
+        <aside class="guard-boundary" aria-label="Public evidence boundary"><div><h3>What you can check</h3><p>Code and disclosed files are checked here. Historical execution results are reported, not independently rerun in this browser.</p></div><div class="guard-boundary-side"><span class="pill neutral" id="guard-public-status" role="status">CHECKING DISCLOSED BYTES</span></div></aside>
+        <details class="evidence-disclosure" id="guard-boundary-detail"><summary>How to read this evidence <span>Digest record · verification method</span></summary><p>The original fixtures, method and record are public. Withheld runtime transcripts, generated programs, receipts and archive bytes are represented by SHA-256 commitments only. A matching digest does not establish that the represented result is correct.</p><div class="disclosure-links"><a class="source-link" href="./evidence/guard-digests.json">Digest record ↗</a><a class="source-link" href="./docs/public-export-method.md">Verification method ↗</a></div><div class="guard-projection" id="guard-projection"></div></details>
         <p id="guard-public-pending" class="guard-pending" role="status">Checking the fixed projection and all disclosed source files. No outcome is displayed until these checks pass.</p>
         <div id="guard-public-results" hidden>
-          <div class="guard-projection" id="guard-projection"></div>
           <div class="guard-stage-nav" role="group" aria-label="Evidence stage">
-            <button type="button" class="guard-stage" data-stage="guardStudy" aria-pressed="true"><span>01 / MARKERS</span><strong>Guard matrix</strong><small>11 source fixtures</small></button>
-            <button type="button" class="guard-stage" data-stage="originalResidualStudy" aria-pressed="false"><span>02 / STORAGE</span><strong>Original residual</strong><small>Inconclusive gate</small></button>
-            <button type="button" class="guard-stage" data-stage="strictConfirmation" aria-pressed="false"><span>03 / REPETITION</span><strong>Strict v1</strong><small>Reported comparison</small></button>
-            <button type="button" class="guard-stage" data-stage="strictV2" aria-pressed="false"><span>04 / REPETITION</span><strong>Strict v2</strong><small>Separate protocol</small></button>
+            <button type="button" class="guard-stage" data-stage="guardStudy" aria-pressed="true"><span>01</span><strong>Initial</strong><small>Guard matrix</small></button>
+            <button type="button" class="guard-stage" data-stage="originalResidualStudy" aria-pressed="false"><span>02</span><strong>Storage</strong><small>Original</small></button>
+            <button type="button" class="guard-stage" data-stage="strictConfirmation" aria-pressed="false"><span>03</span><strong>Repeat 1</strong><small>Strict v1</small></button>
+            <button type="button" class="guard-stage" data-stage="strictV2" aria-pressed="false"><span>04</span><strong>Repeat 2</strong><small>Strict v2</small></button>
           </div>
           <div class="guard-stage-heading" id="guard-stage-heading" aria-live="polite"></div>
-          <div id="guard-stage-provenance" class="guard-stage-provenance"></div>
           <div id="guard-stage-census" class="guard-stage-census" aria-label="Reported outcome census"></div>
-          <div class="guard-matrix-controls"><div><p class="eyebrow">COMMITMENT MATRIX</p><p class="boundary-note">Expand a fixture for exact source and execution commitments.</p></div><div><label for="guard-public-filter">Filter reported outcomes</label><select id="guard-public-filter"></select></div></div>
+          <details class="evidence-disclosure" id="guard-stage-evidence"><summary>Inspect evidence details <span>Runtime revisions · receipts · archives</span></summary><div id="guard-stage-hashes"></div><div id="guard-stage-provenance" class="guard-stage-provenance"></div></details>
+          <div class="guard-matrix-controls"><div><p class="eyebrow">WHAT HAPPENED</p><p class="boundary-note">Select a test to inspect its evidence.</p></div><div><label for="guard-public-filter">Show results</label><select id="guard-public-filter"></select></div></div>
           <div id="guard-public-rows" class="guard-public-rows"></div>
           <p id="guard-public-count" class="boundary-note" aria-live="polite"></p>
         </div>
@@ -163,7 +150,33 @@
     </section>
 
     <section class="section method" id="method" aria-labelledby="method-title">
-      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">06</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">Scope before certainty.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
+      <div class="section-head"><div><p class="eyebrow"><span class="index-mark">06</span> / METHOD &amp; BOUNDARIES</p><h2 id="method-title">How to read the evidence.</h2></div><p>One standard for every implementation. A deliberately small executable model is the start of conformance, not its conclusion.</p></div>
+      <details class="evidence-disclosure diagram-disclosure"><summary>Evidence boundary diagram <span>Visual overview</span></summary>
+      <figure class="hero-figure" aria-labelledby="diagram-caption">
+        <svg viewBox="0 0 488 340" role="img" aria-labelledby="diagram-title diagram-desc">
+          <title id="diagram-title">Three evidence layers converge on a scoped claim</title>
+          <desc id="diagram-desc">A local model, reported observations, and untested runtime cases are separated into three inputs. They converge only through a clearly defined evidence boundary.</desc>
+          <defs><pattern id="grid" width="24" height="24" patternUnits="userSpaceOnUse"><path d="M24 0H0V24" fill="none" stroke="#1b2926" stroke-width="1"/></pattern></defs>
+          <rect x="0" y="0" width="488" height="340" fill="url(#grid)"/>
+          <path d="M44 62H441M44 282H441M44 62V282M441 62V282" fill="none" stroke="#34453e" stroke-dasharray="3 7"/>
+          <g class="diagram-lines" fill="none" stroke-width="1.5">
+            <path d="M62 105H166L224 170" stroke="#d4f578"/>
+            <path d="M62 170H224" stroke="#89c8ff"/>
+            <path d="M62 235H166L224 170" stroke="#a9b5b0" stroke-dasharray="5 6"/>
+            <path d="M264 170H416" stroke="#d4f578" stroke-dasharray="4 7"/>
+            <circle cx="244" cy="170" r="52" stroke="#34453e"/>
+            <circle cx="244" cy="170" r="34" stroke="#53725c"/>
+            <path d="M244 118V222M192 170H296" stroke="#34453e"/>
+          </g>
+          <g fill="#d4f578"><circle cx="62" cy="105" r="4"/><circle cx="416" cy="170" r="4"/><path d="M244 152l18 18-18 18-18-18z"/></g>
+          <circle cx="62" cy="170" r="4" fill="#89c8ff"/><circle cx="62" cy="235" r="4" stroke="#a9b5b0" stroke-width="1.5" fill="#0c1412"/>
+          <g fill="#a9b5b0" font-family="monospace" font-size="10" letter-spacing="1"><text x="44" y="46">INPUT / 03 CHANNELS</text><text x="44" y="302">NO INFERENCE WITHOUT PROVENANCE</text><text x="292" y="158" fill="#d4f578">SCOPED CLAIM</text><text x="75" y="93" fill="#d4f578">REFERENCE</text><text x="75" y="158" fill="#89c8ff">REPORTED</text><text x="75" y="223">NOT TESTED</text></g>
+          <text x="244" y="257" text-anchor="middle" fill="#c0cec7" font-family="monospace" font-size="10" letter-spacing="1">EVIDENCE BOUNDARY</text>
+          <circle class="signal" cx="0" cy="0" r="3" fill="#d4f578"><animateMotion dur="5s" repeatCount="indefinite" path="M62 105H166L224 170"/></circle>
+        </svg>
+        <figcaption id="diagram-caption"><span>FIG. 01</span> The evidence boundary <span class="fig-end">ρ / V</span></figcaption>
+      </figure>
+      </details>
       <ol class="method-list">
         <li><span>01</span><div><h3>State the semantics.</h3><p>Every fixture declares a guard site, bounded reference protocol, input expression, environment and expected outcome. Unknown constructs and underspecified policies are not silently treated as false.</p></div><span class="pill local">REFERENCE</span></li>
         <li><span>02</span><div><h3>Keep evidence attributable.</h3><p>External observations retain a runtime, revision, source and limitations. Historical compatibility is separate from corrected semantics.</p></div><span class="pill reported">REPORTED</span></li>
@@ -172,6 +185,7 @@
       </ol>
       <div class="author"><img src="./assets/verity-mark.svg" width="50" height="50" alt=""><div><p class="eyebrow">CREATOR &amp; PROJECT OWNER</p><h3>Aria Fani</h3><p>Independent systems architecture · formal conformance · reproducible engineering</p></div><a class="textlink" href="https://github.com/aixaria0" target="_blank" rel="noopener noreferrer">Public profile ↗</a></div>
     </section>
+    </div>
   </main>
   <footer><span>RHO VERITY / V0.3.0</span><span>Claims remain scoped to evidence.</span><a href="#top">Back to top ↑</a></footer>
   <noscript><p class="empty">Enable JavaScript to run the local model and inspect the evidence atlas.</p></noscript>
