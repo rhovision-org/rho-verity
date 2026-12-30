@@ -12,7 +12,7 @@ before changing a claim, an observation, the matcher or the interface.
 2. `docs/spec/evidence.md`, `decision.md` and `rendering.md` are the normative
    prose. Where prose and Lean differ, Lean is correct and the prose is a bug.
 3. `generated/docket.json` is an export. It is never edited by hand.
-4. `src/docket-render.mjs` and `assets/verity.css` present that export. They do
+4. `src/docket-render.mjs` and `assets/docket.css` present that export. They do
    not decide what it means.
 
 Do not add a second docket vocabulary, a parallel list of docket claims, or a status rule in JavaScript. Preserve the separate original guard API, its case registry and its evidence categories.
@@ -23,7 +23,7 @@ Run these from the repository root unless a directory is named.
 
 ```sh
 node --test test/*.test.mjs                 # all Node tests
-CHROMIUM=/path/to/chromium node test/docket-browser.mjs
+CHROMIUM=/path/to/chromium npm run test:browser
 (cd formal && lake build)                   # Lean specification and exporter
 node tools/export-docket.mjs                # regenerate generated/docket.json
 node tools/export-docket.mjs --check        # CI gate: committed view equals Lean projection
@@ -81,7 +81,7 @@ theorem or replace a definition with an axiom to make data type-check. New
 - Every status has words and a symbol; colour only reinforces them. Keep
   evidence class and outcome visible wherever an observation is shown.
 - On the Evidence route, one claim is the sheet. Obligations and observations stay aligned; do not add cross-claim score totals.
-- Preserve Explore as the separate laboratory route. Development guidance stays in this repository guide, not as a public-facing panel.
+- Preserve Explore as the separate laboratory route. Detailed development guidance stays in this repository guide; concise Evidence operating notes are collapsed by default.
 - Keep the layout usable at 320px and at zoom. The browser test checks
   horizontal overflow, status text, input invalidation and temporary-result
   boundaries.
