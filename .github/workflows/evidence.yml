@@ -23,9 +23,7 @@ jobs:
           npm run verify -- evidence/reference-run.json
           npm run audit -- --out "$RUNNER_TEMP/rho-verity-replayed.json"
           cmp evidence/reference-run.json "$RUNNER_TEMP/rho-verity-replayed.json"
-          node --check src/ui.mjs
+          node --check src/docket-render.mjs
           export CHROMIUM="$(command -v google-chrome || command -v chromium || command -v chromium-browser)"
           test -n "$CHROMIUM"
           npm run test:browser
-          npm run test:runtime-ui
-          npm run test:public-guard-ui

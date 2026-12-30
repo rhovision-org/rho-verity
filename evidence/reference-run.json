@@ -6,7 +6,7 @@
     "src/cases.mjs": "d4fc7670e2f39a51a9ca3f1ca92b4fbb53a7a0ebe0c8977a9c26aa18ae88c8a7",
     "src/ledger.mjs": "1148146a63154a82dd3a096d498f2be1be7a377272c83745be51148876e7d3dc",
     "src/cli.mjs": "eceacd43df438916fb945467795710b425fc8bdd96da776ed038e298783a1ecd",
-    "package.json": "b586d7a90a3d38e6cc8608ab9a1386cc73d5b89f4a2952f790cbe7a00d0deae0"
+    "package.json": "a730c37642ab0854a3c4b5410204babebe425c90331d8bac392ad1d47fc7fa52"
   },
   "corpusSha256": "0965ab230f3a7b563200b760b5916547558f5c759ca32323af1464a9b54e4834",
   "results": [
@@ -381,5 +381,5 @@
     "upstreamReportedObservations": 7,
     "upstreamExecutions": 0
   },
-  "receiptSha256": "00a517ea8f285b8186f1f598d54571f8089ca926bb08612240ae0146d0c090a8"
+  "receiptSha256": "b408ce20d0f113aeac33e1cf1f2cbe7708f876bb8d1a5a6053ad749687d46b37"
 }

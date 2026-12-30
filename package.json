@@ -14,10 +14,11 @@
     "audit": "node src/cli.mjs audit",
     "verify": "node src/cli.mjs verify",
     "serve": "node src/serve.mjs",
-    "test:browser": "node test/browser.mjs",
-    "test:runtime-ui": "node test/runtime-ui-browser.mjs",
+    "test:browser": "node test/docket-browser.mjs",
     "verify:guard-digests": "node tools/public-export-verify.mjs .",
-    "test:public-guard-ui": "node test/public-guard-ui-browser.mjs"
+    "export:docket": "node tools/export-docket.mjs",
+    "verify:docket": "node tools/export-docket.mjs --check",
+    "test:docket-browser": "node test/docket-browser.mjs"
   },
   "exports": {
     ".": "./src/core.mjs",
