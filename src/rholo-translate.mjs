@@ -4,7 +4,12 @@
 
 export class OutsideFragment extends Error {}
 
+const MAX_SOURCE_LENGTH = 8192;
+const MAX_TOKENS = 512;
+const MAX_DEPTH = 32;
+
 function lex(source) {
+  if (typeof source !== "string" || source.length > MAX_SOURCE_LENGTH) throw new OutsideFragment("source exceeds fragment limit");
   const tokens = [];
   let i = 0;
   while (i < source.length) {
@@ -14,14 +19,15 @@ function lex(source) {
       let j = i + 1;
       while (j < source.length && source[j] !== '"') j++;
       if (j >= source.length) throw new OutsideFragment(`unterminated string in ${source}`);
-      tokens.push({ k: 'string', v: JSON.parse(source.slice(i, j + 1)) });
+      try { tokens.push({ k: 'string', v: JSON.parse(source.slice(i, j + 1)) }); }
+      catch { throw new OutsideFragment('invalid string literal'); }
       i = j + 1;
       continue;
     }
     if (/[0-9]/.test(c)) {
       let j = i;
       while (j < source.length && /[0-9]/.test(source[j])) j++;
-      tokens.push({ k: 'int', v: Number(source.slice(i, j)) });
+      tokens.push({ k: 'int', v: source.slice(i, j).replace(/^0+(?=[0-9])/, "") });
       i = j;
       continue;
     }
@@ -41,6 +47,19 @@ function lex(source) {
     }
     if ('@{}[]():,'.includes(c)) { tokens.push({ k: c }); i++; continue; }
     throw new OutsideFragment(`unsupported token ${JSON.stringify(c)} in ${source}`);
+  }
+  if (tokens.length > MAX_TOKENS) throw new OutsideFragment("too many tokens");
+  let depth = 0;
+  for (const t of tokens) {
+    if (['(', '[', '{'].includes(t.k)) {
+      if (++depth > MAX_DEPTH) throw new OutsideFragment("term nesting exceeds fragment limit");
+    } else if ([')', ']', '}'].includes(t.k)) depth--;
+  }
+  // Quotation is recursive too: disallow arbitrarily long consecutive prefixes.
+  let quotes = 0;
+  for (const t of tokens) {
+    quotes = t.k === '@' ? quotes + 1 : 0;
+    if (quotes > MAX_DEPTH) throw new OutsideFragment("quotation nesting exceeds fragment limit");
   }
   return tokens;
 }
@@ -107,6 +126,7 @@ export function parseTerm(source, role) {
       for (;;) {
         const key = take('string').v;
         take(':');
+        if (entries.some(([k]) => k === key)) throw new OutsideFragment('duplicate map key');
         entries.push([key, value()]);
         if (peek()?.k !== ',') break;
         take(',');
@@ -166,6 +186,7 @@ export function parseTerm(source, role) {
         while (peek()?.k === 'string') {
           const key = take('string').v;
           take(':');
+          if (entries.some(([k]) => k === key)) throw new OutsideFragment('duplicate map key');
           entries.push([key, pattern()]);
           if (peek()?.k !== ',') break;
           take(',');

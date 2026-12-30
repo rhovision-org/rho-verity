@@ -29,6 +29,11 @@ jobs:
           fi
           cd formal
           lake build
+      - name: Audit Guard and modular theorem dependencies
+        shell: bash
+        run: |
+          set -euo pipefail
+          python3 tools/formal-axiom-audit.py
       - name: The committed page view must be exactly the Lean projection
         shell: bash
         run: |

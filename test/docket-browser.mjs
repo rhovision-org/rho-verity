@@ -26,7 +26,8 @@ function chromiumPath() {
 
 const server = createPreviewServer();
 await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}/`;
+const home = `http://127.0.0.1:${server.address().port}/rho-verity/`;
+const base = home + 'evidence.html';
 const executable = chromiumPath();
 const profileBase = executable.startsWith('/snap/') ? join(homedir(), 'snap/chromium/common') : tmpdir();
 const profile = await mkdtemp(join(profileBase, 'rho-verity-docket-'));
@@ -94,7 +95,13 @@ try {
     assert.match(await run('document.querySelector(".claim-standing").textContent'), /Established/);
     assert.match(await run('document.querySelector(".observation-rule").textContent'), /Machine-checked/);
     assert.match(await run('document.querySelector(".observation-rule").textContent'), /Confirms the condition/);
-    assert.equal(await run('document.querySelector(".agent-guide h2").textContent'), 'For agents');
+    assert.equal(await run('document.querySelector(".agent-guide summary").textContent'), 'Expert operating notes');
+    assert.ok(await run('!document.querySelector(".agent-guide").open'));
+    assert.equal(await run('document.querySelector(".route-nav a").href'), home + 'index.html');
+    assert.match(await run('document.querySelector(".project-credit").textContent'), /Aria Fani/);
+    assert.equal(await run('document.querySelector(".related-evidence a").href'), home + 'index.html#experiment');
+    await run('document.querySelector(".agent-link").click(); true');
+    assert.ok(await run('document.querySelector(".agent-guide").open'));
     assert.equal(await run('document.querySelectorAll(".agent-note").length'), 4);
     assert.match(await run('document.querySelector(".agent-guide-kicker").textContent'), /not evidence/i);
     assert.equal(await run('document.querySelector(".agent-link").getAttribute("href")'), '#for-agents');
@@ -105,8 +112,11 @@ try {
   assert.match(await run('document.querySelector(".claim-statement").textContent'), /captured equality/i);
   assert.match(await run('document.querySelector(".claim-standing").textContent'), /Open/);
   assert.match(await run('document.querySelector(".obligation-state").textContent'), /Unsettled/);
-  assert.match(await run('document.querySelector(".observation-rule").textContent'), /Upstream report/);
+  assert.match(await run('document.querySelector(".observation-rule").textContent'), /Historical digest-only/i);
   assert.match(await run('document.querySelector(".observation-rule").textContent'), /Does not settle/);
+  assert.equal(await run('document.querySelectorAll(".class-historical-digest-only").length'), 5);
+  assert.equal(await run('document.querySelector(".class-historical-digest-only .class-code").textContent'), 'D');
+  assert.equal(await run('document.querySelector(".related-evidence a").href'), home + 'index.html#guards');
 
   await load('#formal-track-coverage');
   assert.match(await run('document.querySelector(".no-evidence").textContent'), /None recorded/);
@@ -125,6 +135,16 @@ try {
 
   await run('document.querySelector("#matcher-pattern").value = \'@someUnsupported()\'; document.querySelector(".workbench-form").requestSubmit(); true');
   assert.match(await run('document.querySelector(".temporary-result").textContent'), /Not evaluated/);
+  // Regressions for precision and order independence through the actual workbench.
+  for (const [pattern, value, expected] of [
+    ['9007199254740992', '9007199254740993', 'does-not-hold'],
+    ['Set(_,1)', 'Set(1,2)', 'holds'],
+    ['Set(_,1)', 'Set(2,1)', 'holds']
+  ]) {
+    await run(`document.querySelector('#matcher-pattern').value = ${JSON.stringify(pattern)}; document.querySelector('#matcher-target').value = ${JSON.stringify(value)}; document.querySelector('.workbench-form').requestSubmit(); true`);
+    assert.equal(await run('document.querySelector(".temporary-result").dataset.state'), expected);
+    assert.match(await run('document.querySelector(".temporary-result").textContent'), /not evidence/i);
+  }
   assert.equal(errors.length, 0);
   console.log('docket browser checks passed');
 } finally {

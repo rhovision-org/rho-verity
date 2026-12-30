@@ -2,7 +2,7 @@
 // table. Three results are kept distinct: a match, a tested non-match, and a
 // pattern refused because it binds one name twice.
 
-export const MATCHER_VERSION = 'matcher-fragment/v1';
+export const MATCHER_VERSION = 'matcher-fragment/v2';
 
 export function repeatedBinding(pattern) {
   const seen = new Set();
@@ -23,75 +23,96 @@ export function repeatedBinding(pattern) {
   return duplicate;
 }
 
-export function equalValues(a, b) {
+// Parsed integers are canonical decimal strings. Existing structured fixtures may
+// use safe integer Numbers; unsafe numeric AST values cannot establish equality.
+function integerText(v) {
+  if (typeof v === 'string' && /^-?[0-9]+$/.test(v)) return BigInt(v).toString();
+  if (typeof v === 'number' && Number.isSafeInteger(v)) return String(v);
+  return null;
+}
+
+// Maximum bipartite assignment via augmenting paths. Every left occurrence
+// consumes a distinct right occurrence; matching never depends on input order.
+function injects(left, right, compatible) {
+  if (left.length > right.length) return false;
+  const adjacency = left.map(x => right.flatMap((y, j) => compatible(x, y) ? [j] : []));
+  const owner = Array(right.length).fill(-1);
+  function augment(i, visited) {
+    for (const j of adjacency[i]) {
+      if (visited.has(j)) continue;
+      visited.add(j);
+      if (owner[j] < 0 || augment(owner[j], visited)) {
+        owner[j] = i;
+        return true;
+      }
+    }
+    return false;
+  }
+  return left.every((_, i) => augment(i, new Set()));
+}
+
+function memoized(compare) {
+  const pairs = new WeakMap();
+  function check(a, b) {
+    let row = pairs.get(a);
+    if (!row) { row = new WeakMap(); pairs.set(a, row); }
+    if (row.has(b)) return row.get(b);
+    const answer = compare(a, b, check);
+    row.set(b, answer);
+    return answer;
+  }
+  return check;
+}
+
+function valueEquality(a, b, equal) {
   if (a.t !== b.t) return false;
   switch (a.t) {
-    case 'int': case 'str': return a.v === b.v;
+    case 'int': {
+      const x = integerText(a.v), y = integerText(b.v);
+      return x !== null && x === y;
+    }
+    case 'str': return a.v === b.v;
     case 'nil': return true;
     case 'tuple': case 'list':
-      return a.items.length === b.items.length && a.items.every((x, i) => equalValues(x, b.items[i]));
+      return a.items.length === b.items.length && a.items.every((x, i) => equal(x, b.items[i]));
     case 'set':
-      return a.items.length === b.items.length && a.items.every((x) => b.items.some((y) => equalValues(x, y)));
-    case 'map': {
-      if (a.entries.length !== b.entries.length) return false;
-      return a.entries.every(([k, v]) => {
-        const other = b.entries.find(([key]) => key === k);
-        return other !== undefined && equalValues(v, other[1]);
-      });
-    }
+      return a.items.length === b.items.length && injects(a.items, b.items, equal);
+    case 'map':
+      return a.entries.length === b.entries.length && injects(a.entries, b.entries,
+        ([k, v], [l, w]) => k === l && equal(v, w));
     default: return false;
   }
 }
 
-function match(pattern, value, bindings) {
-  switch (pattern.t) {
-    case 'wild': return true;
-    case 'var': {
-      if (pattern.name === '_') return true;
-      const prior = bindings.get(pattern.name);
-      if (prior !== undefined) return equalValues(prior, value);
-      bindings.set(pattern.name, value);
-      return true;
-    }
-    case 'lit': return equalValues(pattern.v, value);
-    case 'tuple':
-      return value.t === 'tuple' && value.items.length === pattern.items.length &&
-        pattern.items.every((p, i) => match(p, value.items[i], bindings));
-    case 'list': {
-      if (value.t !== 'list' || value.items.length < pattern.items.length) return false;
-      if (!pattern.rest && value.items.length !== pattern.items.length) return false;
-      return pattern.items.every((p, i) => match(p, value.items[i], bindings));
-    }
-    case 'set': {
-      if (value.t !== 'set' || value.items.length < pattern.items.length) return false;
-      if (!pattern.rest && value.items.length !== pattern.items.length) return false;
-      const used = new Set();
-      for (const p of pattern.items) {
-        const index = value.items.findIndex((v, i) => !used.has(i) && match(p, v, new Map(bindings)));
-        if (index < 0) return false;
-        used.add(index);
-        // A set element pattern binds no variable in the admitted fragment,
-        // so matching it against a fresh binding map loses nothing.
-      }
-      return true;
-    }
-    case 'map': {
-      if (value.t !== 'map' || value.entries.length < pattern.entries.length) return false;
-      if (!pattern.rest && value.entries.length !== pattern.entries.length) return false;
-      for (const [key, p] of pattern.entries) {
-        const entry = value.entries.find(([k]) => k === key);
-        if (!entry || !match(p, entry[1], bindings)) return false;
-      }
-      return true;
-    }
-    default: return false;
-  }
+export function equalValues(a, b) {
+  return memoized(valueEquality)(a, b);
 }
 
 export function evaluateMatch(pattern, target) {
   const duplicate = repeatedBinding(pattern);
   if (duplicate) return { kind: 'rejected', reason: `binding ${duplicate} occurs twice` };
-  return match(pattern, target, new Map())
-    ? { kind: 'holds' }
-    : { kind: 'does-not-hold' };
+  // After admission, bindings are independent since each named variable occurs
+  // once. No binding environment is needed to decide existence of a match.
+  const equal = memoized(valueEquality);
+  const match = memoized((p, v, recur) => {
+    switch (p.t) {
+      case 'wild': case 'var': return true;
+      case 'lit': return equal(p.v, v);
+      case 'tuple':
+        return v.t === 'tuple' && v.items.length === p.items.length &&
+          p.items.every((child, i) => recur(child, v.items[i]));
+      case 'list':
+        return v.t === 'list' && v.items.length >= p.items.length &&
+          (Boolean(p.rest) || v.items.length === p.items.length) &&
+          p.items.every((child, i) => recur(child, v.items[i]));
+      case 'set':
+        return v.t === 'set' && (Boolean(p.rest) || v.items.length === p.items.length) &&
+          injects(p.items, v.items, recur);
+      case 'map':
+        return v.t === 'map' && (Boolean(p.rest) || v.entries.length === p.entries.length) &&
+          injects(p.entries, v.entries, ([k, child], [l, value]) => k === l && recur(child, value));
+      default: return false;
+    }
+  });
+  return match(pattern, target) ? { kind: 'holds' } : { kind: 'does-not-hold' };
 }

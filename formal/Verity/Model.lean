@@ -14,6 +14,7 @@ inductive EvidenceClass where
   | referenceComputed
   | repositoryExecution
   | upstreamReport
+  | historicalDigestOnly
   | importedConformance
   deriving DecidableEq, Repr
 
@@ -22,6 +23,7 @@ def EvidenceClass.id : EvidenceClass → String
   | .referenceComputed => "reference-computed"
   | .repositoryExecution => "repository-execution"
   | .upstreamReport => "upstream-report"
+  | .historicalDigestOnly => "historical-digest-only"
   | .importedConformance => "imported-conformance"
 
 def EvidenceClass.label : EvidenceClass → String
@@ -29,6 +31,7 @@ def EvidenceClass.label : EvidenceClass → String
   | .referenceComputed => "Reference-computed"
   | .repositoryExecution => "Repository execution"
   | .upstreamReport => "Upstream report"
+  | .historicalDigestOnly => "Historical digest-only"
   | .importedConformance => "Imported conformance"
 
 /-- How an observation bears on one obligation. `inconclusive` is a result,

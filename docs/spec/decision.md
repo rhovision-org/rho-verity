@@ -24,10 +24,17 @@ Anonymous bindings are written `_` and `…_`.
 
 Matching is structural. A tuple matches only a tuple of the same arity. A list
 matches the corresponding prefix, and without a rest binding must have the same
-length. A set pattern assigns each pattern element to a distinct target
-element; without a rest binding all target elements must be consumed. A map
+length. A set pattern assigns each pattern element to a distinct target occurrence,
+independent of ordering; without a rest binding all target elements must be consumed. A map
 pattern requires each named key to be present and match; without a rest binding
-the key counts must agree.
+the key counts must agree. Parsed maps reject duplicate keys. For structured
+values, collections retain occurrences (no silent deduplication).
+
+The v2 browser matcher uses canonical decimal strings for parsed integers and
+exact equality (safe numeric fixtures are also admitted). The parser limits
+source length to 8192 characters, token count to 512 and nesting to 32 for
+container and consecutive quotation prefixes. The matcher uses memoized
+structural comparisons and augmenting-path assignments, not greedy consumption.
 
 A binding pattern matches any value. This is sound only together with
 linearity: because each admitted name occurs once, there is no previously bound

@@ -6,14 +6,13 @@ Normative companion to `formal/Verity/View.lean` and the validator in
 ## What is rendered
 
 The export is a `rho-verity/docket-view/v2` document: a title, a preamble, a
-list of claims and operating notes for agents. Each claim contains its statement, scope, assumptions,
+list of claims and separate development metadata (not public evidence). Each claim contains its statement, scope, assumptions,
 limitations, optional workbench capability, derived standing and obligations.
 Each obligation contains its condition, derived state, accepted classes and
 observations. Each observation contains all provenance and result fields of the
 record, including its optional count.
 
-The unit of layout is the claim. Operating notes are a separate section and
-are never fields of a claim, an obligation or an observation. An obligation shows what would settle it and
+The unit of layout is the claim. Development metadata is not a public-facing panel and is never a field of a claim, an obligation or an observation. An obligation shows what would settle it and
 the observations offered for it, in the same view. There is no claim-level
 summary statistic and no total across claims.
 
@@ -53,8 +52,7 @@ differs from its observation's class; or an obligation list inconsistent with
 
 ## Visual grammar
 
-The page is a proof sheet with a fixed index. The index is the only navigation;
-the selected claim occupies the sheet.
+The Evidence route is a proof sheet with a claim index; the selected claim occupies the sheet. Explore and Evidence are separate routes. The route switch does not change a claim or its standing.
 
 - Claim identity and scope are the running head. Standing is a stamp with a
   symbol and its words; it is never colour alone.
@@ -70,8 +68,7 @@ the selected claim occupies the sheet.
   as the rest of the record.
 - The workbench appears after the claim it belongs to, separated by a heavier
   rule and labelled temporary before any result is shown.
-- “For agents” is operating guidance, headed as not evidence, with commands
-  shown as literal text. It does not occupy a claim slot or inherit a standing.
+- Development guidance belongs in the repository documentation, not the public Evidence route.
 
 The stylesheet may change spacing and type. It may not introduce a component
 that hides a required field, derives a status, or presents numbers from

@@ -17,7 +17,8 @@ const CLASS_CODE = {
   'reference-computed': 'R',
   'repository-execution': 'E',
   'upstream-report': 'U',
-  'imported-conformance': 'I'
+  'imported-conformance': 'I',
+  'historical-digest-only': 'D'
 };
 
 function el(tag, className, value) {
@@ -159,18 +160,40 @@ function renderClaim(claim) {
     page.append(limits);
   }
 
+  const related = el('nav', 'related-evidence');
+  related.setAttribute('aria-label', 'Related evidence in the laboratory');
+  const routes = {
+    'reference-decisions': ['./index.html#experiment', 'Try the reference experiment'],
+    'rholo-matcher': ['https://github.com/rhovision-org/rholo/blob/13ba01a91318642f3654a16e66c6b4976f37c441/spec/conformance/match.tsv', 'Pinned upstream match table'],
+    'runtime-baseline': ['./index.html#runtime', 'Inspect the twelve runtime comparisons'],
+    'captured-receive': ['./index.html#guards', 'Inspect the reported guard studies'],
+    'formal-track-coverage': ['./index.html#method', 'Read the methodology and limitations']
+  };
+  const pair = routes[claim.id];
+  if (pair) {
+    const link = el('a', '', pair[1]);
+    link.href = pair[0];
+    if (pair[0].startsWith('https:')) {
+      link.target = '_blank';
+      link.rel = 'noopener noreferrer';
+    }
+    related.append(link);
+    page.append(related);
+  }
   if (claim.workbench === 'matcher') page.append(mountMatcher());
 
   return page;
 }
 
 function renderAgentGuide(notes) {
-  const section = el('section', 'agent-guide');
+  const section = el('details', 'agent-guide');
+  const summary = el('summary', '', 'Expert operating notes');
+  section.append(summary);
   section.id = 'for-agents';
   section.setAttribute('aria-labelledby', 'agent-guide-title');
   const head = el('header', 'agent-guide-head');
   head.append(el('p', 'agent-guide-kicker', 'Operating notes · not evidence'));
-  const title = el('h2', '', 'For agents');
+  const title = el('h2', '', 'Repository operating guidance');
   title.id = 'agent-guide-title';
   head.append(title);
   head.append(el('p', 'agent-guide-intro',
@@ -204,6 +227,14 @@ export function mountDocket(root, rawView, options = {}) {
   const brand = el('header', 'brand');
   brand.append(el('p', 'brand-name', view.title), el('p', 'brand-kind', 'Evidence docket'));
   rail.append(brand);
+  const routes = el('nav', 'route-nav');
+  routes.setAttribute('aria-label', 'Research views');
+  const explore = el('a', '', 'Explore lab');
+  explore.href = './index.html';
+  const record = el('span', '', 'Evidence');
+  record.setAttribute('aria-current', 'page');
+  routes.append(explore, record);
+  rail.append(routes, el('p', 'project-credit', 'Created by Aria Fani'));
   rail.append(el('p', 'rail-intro', view.preamble));
 
   const nav = el('nav', 'claim-index');
@@ -239,8 +270,12 @@ export function mountDocket(root, rawView, options = {}) {
   legend.append(legendBody);
   rail.append(legend);
 
-  const agentLink = el('a', 'agent-link', 'For agents ↓');
+  const agentLink = el('a', 'agent-link', 'Expert operating notes ↓');
   agentLink.href = '#for-agents';
+  agentLink.addEventListener('click', () => {
+    const guide = document.getElementById('for-agents');
+    if (guide) guide.open = true;
+  });
   rail.append(agentLink);
 
   const sheet = el('main', 'sheet');
@@ -251,7 +286,9 @@ export function mountDocket(root, rawView, options = {}) {
 
   root.append(rail, sheet);
   if (!view.claims.some((c) => c.id === location.hash.slice(1)) && location.hash) {
-    document.getElementById(location.hash.slice(1))?.scrollIntoView();
+    const target = document.getElementById(location.hash.slice(1));
+    if (target?.tagName === 'DETAILS') target.open = true;
+    target?.scrollIntoView();
   }
 
   const select = (id) => {

@@ -11,7 +11,7 @@ only the projected view.
 namespace Verity
 
 def count22 : Count :=
-  { procedure := "matcher-fragment/v1 compared with rholo rchain-corpus"
+  { procedure := "matcher-fragment/v2 compared with rholo rchain-corpus"
     procedureVersion := "13ba01a91318642f3654a16e66c6b4976f37c441"
     cls := .referenceComputed
     scopeId := "rholo-match/13ba01a"
@@ -36,7 +36,7 @@ def referenceClaim : Claim :=
   { id := "reference-decisions"
     statement :=
       "The bounded fragment has one verdict for every pattern and value, and a refusal is not a negative match."
-    scopeId := "fragment/v1"
+    scopeId := "fragment/v2"
     scope :=
       "Linear structural patterns over integers, strings, nil, tuples, lists, sets and maps; no evaluation of Rholang expressions, charging or network state."
     assumptions :=
@@ -48,28 +48,28 @@ def referenceClaim : Claim :=
     obligations :=
       [ { id := "total"
           condition := "Every pattern and value has exactly one of the three verdicts."
-          scopeId := "fragment/v1"
+          scopeId := "fragment/v2"
           accepts := [.machineChecked]
           evidence :=
             [ { id := "decides-total"
                 cls := .machineChecked
                 procedure := "Verity.Decision.decides_total"
                 procedureVersion := "leanprover/lean4:v4.12.0"
-                scopeId := "fragment/v1"
+                scopeId := "fragment/v2"
                 outcome := .confirms
                 result := "Totality and uniqueness are proved for the relational specification."
                 note := "The theorems also distinguish refused patterns from negative matches."
                 count := none } ] }
         , { id := "implementation"
             condition := "The JavaScript matcher implements the specified verdicts on the admitted suite."
-            scopeId := "fragment/v1"
+            scopeId := "fragment/v2"
             accepts := [.referenceComputed]
             evidence :=
               [ { id := "matcher-suite"
                   cls := .referenceComputed
                   procedure := "node --test test/matcher.test.mjs"
-                  procedureVersion := "matcher-fragment/v1"
-                  scopeId := "fragment/v1"
+                  procedureVersion := "matcher-fragment/v2"
+                  scopeId := "fragment/v2"
                   outcome := .confirms
                   result := "The finite suite passes, including rejected patterns and the imported rholo rows."
                   note := "This is a test result about the implementation, not a theorem that the implementation equals the specification on all inputs."
@@ -110,7 +110,7 @@ def rholoClaim : Claim :=
             evidence :=
               [ { id := "row-agreement"
                   cls := .referenceComputed
-                  procedure := "matcher-fragment/v1 compared with imported conformance verdicts"
+                  procedure := "matcher-fragment/v2 compared with imported conformance verdicts"
                   procedureVersion := "13ba01a91318642f3654a16e66c6b4976f37c441"
                   scopeId := "rholo-match/13ba01a"
                   outcome := .confirms
@@ -153,26 +153,63 @@ def captureClaim : Claim :=
       "A captured equality on a guarded receive produces the expected consumption marker on the native execution paths."
     scopeId := "captured-receive/reported"
     scope :=
-      "The guard study's native master and canary paths as reported publicly. Raw observations are withheld."
+      "The guard study's native master and canary paths and separate translated path as reported publicly. Raw observations are withheld."
     assumptions :=
       ["The published digest record commits to the inputs and outcome categories; it does not publish the generated programs or logs."]
     limitations :=
-      ["A missing marker is not evidence that consumption did not occur. The record establishes what was reported, not a fresh execution."]
+      ["A missing marker is not evidence that consumption did not occur. The record establishes what was reported, not a fresh execution.",
+       "The translated path executes generated plain Rholang rather than native guard syntax. Historical reclassification is not a new run."]
     workbench := none
     obligations :=
       [ { id := "native-observation"
-          condition := "A locally observed execution on a named native path produces the marker."
+          condition := "A locally observed byte-backed execution on a named native path produces the marker."
           scopeId := "captured-receive/reported"
           accepts := [.repositoryExecution]
           evidence :=
             [ { id := "captured-receive-report"
-                cls := .upstreamReport
-                procedure := "reported guard study, native paths"
+                cls := .historicalDigestOnly
+                procedure := "reported primary guard study, native paths"
                 procedureVersion := "public digest record v2"
                 scopeId := "captured-receive/reported"
                 outcome := .inconclusive
                 result := "The original captured receive remains inconclusive on both native paths."
-                note := "This is a report with withheld bytes. It is not the repository execution the condition requires."
+                note := "A missing marker does not establish missed consumption."
+                count := none }
+            , { id := "translated-marker-report"
+                cls := .historicalDigestOnly
+                procedure := "reported primary guard study, translated path"
+                procedureVersion := "public digest record v2"
+                scopeId := "captured-receive/reported"
+                outcome := .inconclusive
+                result := "The translated path reported the expected marker on the original captured receive fixture."
+                note := "Generated plain Rholang is a separate execution path; its pass cannot satisfy a native guard obligation."
+                count := none }
+            , { id := "exploratory-residual-report"
+                cls := .historicalDigestOnly
+                procedure := "reported original residual study"
+                procedureVersion := "public digest record v2"
+                scopeId := "captured-receive/reported"
+                outcome := .inconclusive
+                result := "Six historical executions: on both native pins the no-consumer control was observed, but the literal-equal control and capture target were inconclusive."
+                note := "The original dispositions remain intact."
+                count := none }
+            , { id := "strict-historical-report"
+                cls := .historicalDigestOnly
+                procedure := "reported strict historical confirmation"
+                procedureVersion := "public digest record v2"
+                scopeId := "captured-receive/reported"
+                outcome := .contradicts
+                result := "Six further historical executions: later strict classification reports matching controls and a missed-consumption witness on both native pins."
+                note := "The stricter classification of retained bytes is not an additional run or a public byte-backed observation."
+                count := none }
+            , { id := "prospective-residual-report"
+                cls := .historicalDigestOnly
+                procedure := "reported prospective strict-v2 study"
+                procedureVersion := "public digest record v2"
+                scopeId := "captured-receive/reported"
+                outcome := .contradicts
+                result := "Six separately collected executions: both native pins report a no-consumer control, a literal-equal consumption control, and a target witness retaining both sends (values 66 and 67) on the same private channel without completion marker."
+                note := "This is a reported bounded witness from withheld bytes, not fresh local reproduction, native parity or a universal ranking."
                 count := none } ] } ] }
 
 def trackClaim : Claim :=

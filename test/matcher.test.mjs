@@ -1,6 +1,6 @@
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { evaluateMatch, MATCHER_VERSION } from '../src/matcher.mjs';
+import { evaluateMatch, equalValues, MATCHER_VERSION } from '../src/matcher.mjs';
 
 const int = (v) => ({ t: 'int', v });
 const lit = (v) => ({ t: 'lit', v });
@@ -8,7 +8,7 @@ const map = (entries, rest = null) => ({ t: 'map', entries, rest });
 const targetMap = (entries) => ({ t: 'map', entries });
 
 test('the matcher identifies its fragment version', () => {
-  assert.equal(MATCHER_VERSION, 'matcher-fragment/v1');
+  assert.equal(MATCHER_VERSION, 'matcher-fragment/v2');
 });
 
 test('map rest permits additional keys, and absence of rest does not', () => {
@@ -49,4 +49,53 @@ test('a repeated binding is refused before any value is tested', () => {
 test('a name and an anonymous binding are not duplicates', () => {
   const pattern = map([['a', { t: 'var', name: '_' }], ['b', { t: 'var', name: '_' }]]);
   assert.equal(evaluateMatch(pattern, targetMap([['a', int(1)], ['b', int(2)]])).kind, 'holds');
+});
+
+import { parseTerm, OutsideFragment } from '../src/rholo-translate.mjs';
+
+test('parsed adjacent large integers are not silently rounded', () => {
+  const p = parseTerm('9007199254740992', 'pattern');
+  assert.equal(evaluateMatch(p, parseTerm('9007199254740993', 'value')).kind, 'does-not-hold');
+  assert.equal(evaluateMatch(p, parseTerm('09007199254740992', 'value')).kind, 'holds');
+  assert.equal(evaluateMatch(p, parseTerm('9007199254740992', 'value')).kind, 'holds');
+  assert.equal(equalValues(int(9007199254740992), int(9007199254740992)), false);
+});
+
+test('ambiguous set assignment uses augmenting paths and never reuses an occurrence', () => {
+  const p = parseTerm('Set(_,1)', 'pattern');
+  for (const target of ['Set(1,2)', 'Set(2,1)']) {
+    assert.equal(evaluateMatch(p, parseTerm(target, 'value')).kind, 'holds');
+  }
+  assert.equal(equalValues(parseTerm('Set(1,1)', 'value'), parseTerm('Set(1,2)', 'value')), false);
+});
+
+test('parser refuses out-of-fragment inputs rather than guessing a verdict', () => {
+  for (const value of ['0'.repeat(8193), '('.repeat(33)+'1'+')'.repeat(33), '[1,'.repeat(33)+'1'+']'.repeat(33), '{"a":1,"a":2}']) {
+    assert.throws(() => parseTerm(value, 'value'), OutsideFragment);
+  }
+});
+
+test('bounded independent brute-force oracle checks every small set assignment', () => {
+  function* words(alphabet, n) {
+    if (!n) { yield []; return; }
+    for (const a of alphabet) for (const tail of words(alphabet, n-1)) yield [a, ...tail];
+  }
+  function oracle(ps, vs) {
+    if (!ps.length) return true;
+    return vs.some((v, i) => (ps[0] === '_' || ps[0] === v) &&
+      oracle(ps.slice(1), vs.filter((_, j) => i !== j)));
+  }
+  let checked = 0;
+  for (let m = 0; m <= 3; m++) for (let n = 0; n <= 4; n++) {
+    for (const ps of words(['_', 0, 1, 2], m)) for (const vs of words([0,1,2], n)) {
+      for (const rest of [null, '_']) {
+        const expected = (rest !== null || m === n) && oracle(ps, vs);
+        const p = { t:'set', items:ps.map(x => x === '_' ? {t:'wild'} : lit(int(x))), rest };
+        const v = { t:'set', items:vs.map(int) };
+        assert.equal(evaluateMatch(p, v).kind, expected ? 'holds' : 'does-not-hold');
+        checked++;
+      }
+    }
+  }
+  assert.equal(checked, 20570);
 });
