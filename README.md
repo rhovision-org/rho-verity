@@ -4,11 +4,11 @@
 
 **A source-pinned semantic conformance laboratory for concurrent systems.**
 
+Rho Verity began as an independent research project by [Aria Fani](https://github.com/aixaria0), inspired by [Patrick Mockridge’s evidence-first challenge to Rholang lineage claims](https://github.com/F1R3FLY-io/f1r3lang/issues/2). It has since evolved into a collaborative RhoVision laboratory, with Patrick’s [Lean-backed evidence docket](https://github.com/rhovision-org/rho-verity/pull/1) building on the original work. Contributions are recorded in the repository history.
+
 [**Explore the laboratory**](https://rhovision-org.github.io/rho-verity/) · [**Evidence docket**](https://rhovision-org.github.io/rho-verity/evidence.html) · [Original project](https://github.com/aixaria0/rho-verity) · [Apache-2.0](LICENSE)
 
 [![Reference evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/evidence.yml/badge.svg)](https://github.com/rhovision-org/rho-verity/actions/workflows/evidence.yml) [![Formal evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/formal.yml/badge.svg)](https://github.com/rhovision-org/rho-verity/actions/workflows/formal.yml) [![Docket tests](https://github.com/rhovision-org/rho-verity/actions/workflows/docket.yml/badge.svg)](https://github.com/rhovision-org/rho-verity/actions/workflows/docket.yml)
-
-**Created and maintained by [Aria Fani](https://github.com/aixaria0)** — independent systems architect and RhoVision contributor. This is the RhoVision edition of the original project; contributions retain their individual provenance.
 
 A common language name does not establish common semantics. A finite test is not a universal proof, and absent evidence is not a negative result. Rho Verity separates those distinctions into inspectable cases and proof obligations: what a guard should decide, what was reported, what was executed, what a formal specification establishes, and what remains unresolved.
 
