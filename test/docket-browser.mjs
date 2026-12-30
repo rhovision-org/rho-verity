@@ -26,7 +26,8 @@ function chromiumPath() {
 
 const server = createPreviewServer();
 await new Promise((resolve, reject) => server.once('error', reject).listen(0, '127.0.0.1', resolve));
-const base = `http://127.0.0.1:${server.address().port}/`;
+const home = `http://127.0.0.1:${server.address().port}/rho-verity/`;
+const base = home + 'evidence.html';
 const executable = chromiumPath();
 const profileBase = executable.startsWith('/snap/') ? join(homedir(), 'snap/chromium/common') : tmpdir();
 const profile = await mkdtemp(join(profileBase, 'rho-verity-docket-'));
@@ -94,7 +95,13 @@ try {
     assert.match(await run('document.querySelector(".claim-standing").textContent'), /Established/);
     assert.match(await run('document.querySelector(".observation-rule").textContent'), /Machine-checked/);
     assert.match(await run('document.querySelector(".observation-rule").textContent'), /Confirms the condition/);
-    assert.equal(await run('document.querySelector(".agent-guide h2").textContent'), 'For agents');
+    assert.equal(await run('document.querySelector(".agent-guide summary").textContent'), 'Expert operating notes');
+    assert.ok(await run('!document.querySelector(".agent-guide").open'));
+    assert.equal(await run('document.querySelector(".route-nav a").href'), home + 'index.html');
+    assert.match(await run('document.querySelector(".project-credit").textContent'), /Aria Fani/);
+    assert.equal(await run('document.querySelector(".related-evidence a").href'), home + 'index.html#experiment');
+    await run('document.querySelector(".agent-link").click(); true');
+    assert.ok(await run('document.querySelector(".agent-guide").open'));
     assert.equal(await run('document.querySelectorAll(".agent-note").length'), 4);
     assert.match(await run('document.querySelector(".agent-guide-kicker").textContent'), /not evidence/i);
     assert.equal(await run('document.querySelector(".agent-link").getAttribute("href")'), '#for-agents');
@@ -105,8 +112,11 @@ try {
   assert.match(await run('document.querySelector(".claim-statement").textContent'), /captured equality/i);
   assert.match(await run('document.querySelector(".claim-standing").textContent'), /Open/);
   assert.match(await run('document.querySelector(".obligation-state").textContent'), /Unsettled/);
-  assert.match(await run('document.querySelector(".observation-rule").textContent'), /Upstream report/);
+  assert.match(await run('document.querySelector(".observation-rule").textContent'), /Historical digest-only/i);
   assert.match(await run('document.querySelector(".observation-rule").textContent'), /Does not settle/);
+  assert.equal(await run('document.querySelectorAll(".class-historical-digest-only").length'), 5);
+  assert.equal(await run('document.querySelector(".class-historical-digest-only .class-code").textContent'), 'D');
+  assert.equal(await run('document.querySelector(".related-evidence a").href'), home + 'index.html#guards');
 
   await load('#formal-track-coverage');
   assert.match(await run('document.querySelector(".no-evidence").textContent'), /None recorded/);
