@@ -1,6 +1,6 @@
-# Instructions for agents
+# Repository development guide
 
-Rho Verity is an evidence record with a browser projection. Its credibility
+Rho Verity is a semantic conformance laboratory with a separate evidence record and browser projection. Its credibility
 depends on the page never stating more than the record supports. Read this file
 before changing a claim, an observation, the matcher or the interface.
 
@@ -15,8 +15,7 @@ before changing a claim, an observation, the matcher or the interface.
 4. `src/docket-render.mjs` and `assets/verity.css` present that export. They do
    not decide what it means.
 
-Do not add a second vocabulary, a parallel list of claims, or a status rule in
-JavaScript.
+Do not add a second docket vocabulary, a parallel list of docket claims, or a status rule in JavaScript. Preserve the separate original guard API, its case registry and its evidence categories.
 
 ## Commands
 
@@ -81,17 +80,17 @@ theorem or replace a definition with an axiom to make data type-check. New
   that fails validation.
 - Every status has words and a symbol; colour only reinforces them. Keep
   evidence class and outcome visible wherever an observation is shown.
-- One claim is the page. Obligations and their observations stay aligned. Do
-  not add dashboards, headline totals or cross-claim summaries.
-- The “For agents” section is operating guidance, not evidence. Its text is
-  `agentNotes` in `Data.lean`; keep it about working on this repository.
+- On the Evidence route, one claim is the sheet. Obligations and observations stay aligned; do not add cross-claim score totals.
+- Preserve Explore as the separate laboratory route. Development guidance stays in this repository guide, not as a public-facing panel.
 - Keep the layout usable at 320px and at zoom. The browser test checks
   horizontal overflow, status text, input invalidation and temporary-result
   boundaries.
 
 ## Before a pull request
 
-Run the Node tests, the browser test and the Lean build, then
+All proposed changes to the core, SDK, formal specifications, README and website must retain the required review by the repository code owner. Do not merge or bypass protected main.
+
+Run the Node tests, both route browser suites and the Lean build, then
 `node tools/export-docket.mjs --check`. CI runs the Node and browser tests in
 `docket.yml` and the Lean build and projection check in `formal.yml`.
 

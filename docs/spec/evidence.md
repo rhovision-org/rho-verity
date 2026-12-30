@@ -35,6 +35,7 @@ observation at all and is represented by an obligation with no evidence.
 | `reference-computed` | A result of the repository's declared reference computation or its comparison with an imported verdict. |
 | `repository-execution` | A result of running a pinned program, test or comparison in this repository. |
 | `upstream-report` | A result reported by a named upstream source, without a fresh execution here. |
+| `historical-digest-only` | An observation from Rho Verity’s historical guard study disclosed by outcomes and digest commitments, without publicly inspectable raw execution bytes. It cannot settle an obligation requiring fresh, independently inspectable repository execution. |
 | `imported-conformance` | A verdict emitted by another project's checked conformance corpus at a pinned revision. |
 
 Classes are origins, not a ranking. A machine-checked result about an abstract
