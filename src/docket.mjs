@@ -6,7 +6,7 @@ const STANDINGS = new Set(['established', 'refuted', 'open', 'not-applicable']);
 const STATES = new Set(['satisfied', 'refuted', 'open']);
 const CLASSES = new Set([
   'machine-checked', 'reference-computed', 'repository-execution',
-  'upstream-report', 'imported-conformance'
+  'upstream-report', 'historical-digest-only', 'imported-conformance'
 ]);
 const OUTCOMES = new Set(['confirms', 'contradicts', 'inconclusive']);
 

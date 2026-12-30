@@ -90,3 +90,32 @@ test('incomplete or duplicated agent guidance is refused', () => {
   w.agentNotes[1].id = w.agentNotes[0].id;
   refused(w, /duplicate note/);
 });
+
+test('historical digest-only guard evidence stays open for fresh native observation', () => {
+  const v = validateDocket(clone());
+  const capture = v.claims.find((c) => c.id === 'captured-receive');
+  const obligation = capture.obligations[0];
+  assert.deepEqual(obligation.accepts, ['repository-execution']);
+  assert.equal(capture.standing, 'open');
+  assert.equal(obligation.state, 'open');
+  assert.equal(obligation.evidence.length, 5);
+  assert.ok(obligation.evidence.every((e) => e.cls === 'historical-digest-only' && e.count === null));
+  assert.deepEqual(obligation.evidence.map((e) => e.outcome), [
+    'inconclusive', 'inconclusive', 'inconclusive', 'contradicts', 'contradicts'
+  ]);
+  const digest = JSON.parse(readFileSync(new URL('../evidence/guard-digests.json', import.meta.url)));
+  const primary = digest.guardStudy.lanes.map((l) => l.rows.find((r) => r.id === 'capture-receive-equal').disposition);
+  assert.deepEqual(primary, ['inconclusive', 'inconclusive', 'observed-pass']);
+  assert.equal(digest.guardStudy.lanes.length, 3);
+  for (const study of [digest.originalResidualStudy, digest.strictConfirmation, digest.strictV2]) {
+    assert.equal(study.lanes.length, 2);
+    assert.equal(study.lanes.reduce((n, l) => n + l.rows.length, 0), 6);
+  }
+  for (const lane of digest.strictV2.lanes) {
+    assert.deepEqual(lane.rows.map((r) => r.strictDisposition), [
+      'observed-residual-control', 'observed-consumption-control', 'observed-missed-consumption'
+    ]);
+  }
+  assert.match(obligation.evidence.at(-1).result, /values 66 and 67/);
+  assert.match(obligation.evidence.at(-1).note, /not fresh local reproduction/);
+});
