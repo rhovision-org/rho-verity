@@ -1,0 +1,53 @@
+{
+  "schema": "rho-verity/corpus-registry/v1",
+  "sources": [
+    {
+      "id": "rholo-match",
+      "project": "rholo",
+      "repository": "rhovision-org/rholo",
+      "commit": "13ba01a91318642f3654a16e66c6b4976f37c441",
+      "path": "spec/conformance/match.tsv",
+      "local": "corpus/rholo/13ba01a/match.tsv",
+      "sha256": "f14cf4d1b3a16c9e9a4795adbde3c72e3198e295d7e27866b767b3e9b0d335c8",
+      "producedBy": "lake exe rchain-corpus --layer match",
+      "judgment": "linear spatial pattern matching",
+      "status": "used",
+      "role": "imported-conformance",
+      "rows": 22,
+      "admitted": 22,
+      "excluded": [],
+      "licence": "corpus/rholo/13ba01a/LICENSE-rholo.txt",
+      "translation": "src/rholo-translate.mjs"
+    },
+    {
+      "id": "rholo-closed",
+      "project": "rholo",
+      "repository": "rhovision-org/rholo",
+      "commit": "13ba01a91318642f3654a16e66c6b4976f37c441",
+      "path": "spec/conformance/closed.tsv",
+      "status": "present-not-admitted",
+      "role": "admission-premise",
+      "reason": "Closedness is a well-formedness judgment. It can admit a program but is not a guard decision, and the current fragment takes structured values directly."
+    },
+    {
+      "id": "rholo-coq",
+      "project": "rholo",
+      "repository": "rhovision-org/rholo",
+      "commit": "13ba01a91318642f3654a16e66c6b4976f37c441",
+      "path": "spec/coq",
+      "status": "absent",
+      "role": "none",
+      "reason": "The Coq track contains definitions and axioms (Syntax.v, Sort.v, Laws.v). It emits no conformance table and has no proved theorem corpus to import."
+    },
+    {
+      "id": "rholo-coc",
+      "project": "rholo",
+      "repository": "rhovision-org/rholo",
+      "commit": "13ba01a91318642f3654a16e66c6b4976f37c441",
+      "path": "spec/Rchain/Ty.lean",
+      "status": "absent",
+      "role": "none",
+      "reason": "The CoC layer is formalised in Lean but has no separate conformance corpus. The typed.tsv table concerns a node state machine, not the CoC judgment, and is not substituted for one."
+    }
+  ]
+}

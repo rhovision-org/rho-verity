@@ -1,0 +1,10 @@
+name = "verity"
+version = "0.1.0"
+defaultTargets = ["Verity"]
+
+[[lean_lib]]
+name = "Verity"
+
+[[lean_exe]]
+name = "docket"
+root = "Verity.Export"
