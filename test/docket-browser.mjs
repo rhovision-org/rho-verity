@@ -135,6 +135,16 @@ try {
 
   await run('document.querySelector("#matcher-pattern").value = \'@someUnsupported()\'; document.querySelector(".workbench-form").requestSubmit(); true');
   assert.match(await run('document.querySelector(".temporary-result").textContent'), /Not evaluated/);
+  // Regressions for precision and order independence through the actual workbench.
+  for (const [pattern, value, expected] of [
+    ['9007199254740992', '9007199254740993', 'does-not-hold'],
+    ['Set(_,1)', 'Set(1,2)', 'holds'],
+    ['Set(_,1)', 'Set(2,1)', 'holds']
+  ]) {
+    await run(`document.querySelector('#matcher-pattern').value = ${JSON.stringify(pattern)}; document.querySelector('#matcher-target').value = ${JSON.stringify(value)}; document.querySelector('.workbench-form').requestSubmit(); true`);
+    assert.equal(await run('document.querySelector(".temporary-result").dataset.state'), expected);
+    assert.match(await run('document.querySelector(".temporary-result").textContent'), /not evidence/i);
+  }
   assert.equal(errors.length, 0);
   console.log('docket browser checks passed');
 } finally {
