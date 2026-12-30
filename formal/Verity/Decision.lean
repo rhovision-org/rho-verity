@@ -43,15 +43,19 @@ inductive SameValue : Value → Value → Prop
   | nil : SameValue .nil .nil
   | tuple {xs ys} (h : SameList xs ys) : SameValue (.tuple xs) (.tuple ys)
   | list {xs ys} (h : SameList xs ys) : SameValue (.list xs) (.list ys)
-  | set {xs ys} (h : SameList xs ys) : SameValue (.set xs) (.set ys)
-  | map {xs ys}
-      (hlen : xs.length = ys.length)
-      (hentries : ∀ k v, ValueEntryAt xs k v → ValueEntryAt ys k v) :
+  | set {xs ys zs} (h : SameList xs zs) (perm : List.Perm zs ys) : SameValue (.set xs) (.set ys)
+  | map {xs ys zs}
+      (h : SameEntries xs zs) (perm : List.Perm zs ys) :
       SameValue (.map xs) (.map ys)
 
 inductive SameList : List Value → List Value → Prop
   | nil : SameList [] []
   | cons {a b as bs} : SameValue a b → SameList as bs → SameList (a :: as) (b :: bs)
+
+inductive SameEntries : List (String × Value) → List (String × Value) → Prop
+  | nil : SameEntries [] []
+  | cons {k a b as bs} : SameValue a b → SameEntries as bs →
+      SameEntries ((k, a) :: as) ((k, b) :: bs)
 end
 
 mutual
@@ -109,10 +113,9 @@ inductive MatchesList : List Pattern → List Value → Prop
 /-- Each pattern element consumes a distinct target value. -/
 inductive Consume : List Pattern → List Value → List Value → Prop
   | done {vs} : Consume [] vs vs
-  | take {p ps v vs rest} :
-      Matches p v → Consume ps vs rest → Consume (p :: ps) (v :: vs) rest
-  | skip {p ps v vs rest} :
-      Consume (p :: ps) vs rest → Consume (p :: ps) (v :: vs) (v :: rest)
+  | take {p ps v vs remaining rest} :
+      List.Perm vs (v :: remaining) → Matches p v →
+      Consume ps remaining rest → Consume (p :: ps) vs rest
 
 inductive SetMatch : List Pattern → List Value → Option String → Prop
   | mk {ps vs rest remaining} :
@@ -122,9 +125,9 @@ inductive SetMatch : List Pattern → List Value → Option String → Prop
 
 inductive MapCovers : List (String × Pattern) → List (String × Value) → Prop
   | nil {vs} : MapCovers [] vs
-  | cons {k p ps v vs} :
-      ValueEntryAt vs k v → Matches p v → MapCovers ps vs →
-      MapCovers ((k, p) :: ps) vs
+  | cons {k p ps v vs remaining} :
+      List.Perm vs ((k, v) :: remaining) → Matches p v →
+      MapCovers ps remaining → MapCovers ((k, p) :: ps) vs
 end
 
 inductive Verdict where
