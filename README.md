@@ -4,13 +4,15 @@
 
 **A semantic conformance laboratory for concurrent systems.**
 
-[**Launch Rho Verity**](https://sunaria.si/rho-verity/) · [Reference evidence](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml) · [Formal evidence](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml) · [Apache-2.0](LICENSE)
+[**Launch Rho Verity**](https://rhovision-org.github.io/rho-verity/) · [Original project](https://github.com/aixaria0/rho-verity) · [Reference evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/evidence.yml) · [Formal evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/formal.yml) · [Apache-2.0](LICENSE)
 
-[![Reference evidence](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml/badge.svg)](https://github.com/aixaria0/rho-verity/actions/workflows/evidence.yml) [![Formal evidence](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml/badge.svg)](https://github.com/aixaria0/rho-verity/actions/workflows/formal.yml)
+[![Reference evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/evidence.yml/badge.svg)](https://github.com/rhovision-org/rho-verity/actions/workflows/evidence.yml) [![Formal evidence](https://github.com/rhovision-org/rho-verity/actions/workflows/formal.yml/badge.svg)](https://github.com/rhovision-org/rho-verity/actions/workflows/formal.yml)
 
 `REFERENCE MODEL  ·  EVIDENCE ATLAS  ·  FORMAL BOUNDARIES  ·  REPRODUCIBLE AUDIT`
 
 **Created and maintained by [Aria Fani](https://github.com/aixaria0)** — independent systems architect and RhoVision contributor.
+
+**Acknowledgments.** Special thanks to [@PatrickMockridge](https://github.com/PatrickMockridge), a Rholo mentor and engineering colleague, for his public [evidence-first challenge to the f1r3lang lineage claim](https://github.com/F1R3FLY-io/f1r3lang/issues/2). His emphasis on reproducible semantic conformance helped motivate Rho Verity’s comparative guard study. The captured-receive concern itself was surfaced by Jim Whitescarver’s translator work, as documented in [f1r3node-rust #1540](https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540). This acknowledgment recognizes their contributions to the technical questions that Rho Verity independently investigates.
 
 > A shared name is not a shared semantics. A passing test is not a proof of universal correctness. A missing observation is not a negative result.
 
@@ -34,7 +36,7 @@ These questions are especially important when comparing a historical protocol wi
 
 **Research preview v0.3.0: reference laboratory + scoped guard evidence.** The laboratory includes 30 bounded reference cases, seven source-linked upstream reports, 20 formal decision-law declarations, and a published evidence record covering 73 historical isolated program executions. These are different evidence categories, not an aggregated count of successful tests.
 
-[Explore the guard atlas →](https://sunaria.si/rho-verity/#guards) · [Inspect the guard evidence →](#guard-evidence-the-captured-receive) · [Verify the disclosed record →](#reproduce-and-verify) · [Explore the formal laws →](formal/README.md)
+[Explore the guard atlas →](https://rhovision-org.github.io/rho-verity/#guards) · [Inspect the guard evidence →](#guard-evidence-the-captured-receive) · [Verify the disclosed record →](#reproduce-and-verify) · [Explore the formal laws →](formal/README.md)
 
 The static application presents a navigable atlas of guard cases, a bounded reference-model editor, source-linked observations and a separate real-runtime comparison matrix. It runs locally in the browser without a backend, account, or external runtime dependency.
 
@@ -123,6 +125,7 @@ The first corpus deliberately includes independently authored, small expressions
 - F1R3FLY [W-2 decision record at `575e9d9e…`](https://github.com/F1R3FLY-io/f1r3node-rust/blob/575e9d9e98e9786ed273b57335e3a1358b1cdb8c/docs/f1r3lang-ca/decisions/W-2.md), documenting the intentional legacy compatibility choice and temporary configuration-based protocol selector.
 - RhoVision [js2rho #30](https://github.com/rhovision-org/js2rho/pull/30), a translator comparison with a stated subset and runtime constraints.
 - F1R3FLY [#1540: guard semantics and typed decisions](https://github.com/F1R3FLY-io/f1r3node-rust/issues/1540), with technical discussion and reported concrete results from its maintainers.
+- Patrick Mockridge’s [f1r3lang #2: evidence requirements for comparative lineage claims](https://github.com/F1R3FLY-io/f1r3lang/issues/2), which connects the reported guarded-receive failure and protocol-selection concerns to a reproducible conformance methodology.
 - Rholo [progress model](https://github.com/rhovision-org/rholo/blob/6154767e60a6083b292256692b8f5b8425745dcb/spec/Rchain/Progress.lean) and [typed state model](https://github.com/rhovision-org/rholo/blob/6154767e60a6083b292256692b8f5b8425745dcb/spec/Rchain/Typed/State.lean), cited for design principles rather than production guard correctness.
 
 See the [upstream evidence register](evidence/upstream.md) and [corpus guide](docs/corpus.md) for case-level distinctions.
